@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Curiosidades - Game of Thrones Fanzone</title>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    function checkAnswer(q, correct) {
+      let selected = document.querySelector(`input[name="q${q}"]:checked`);
+      if(selected) {
+        let result = document.getElementById("result"+q);
+        if(selected.value === correct) {
+          result.textContent = "✔️ Correcto!";
+          result.style.color = "green";
+        } else {
+          result.textContent = "❌ Incorrecto";
+          result.style.color = "red";
+        }
+      }
+    }
+  </script>
+</head>
+<body>
+
+<nav>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="personajes.html">Personajes</a></li>
+    <li><a href="casas.html">Casas</a></li>
+    <li><a href="momentos.html">Galería</a></li>
+    <li><a href="formulario.html">Formulario</a></li>
+    <li><a href="curiosidades.html">Curiosidades</a></li>
+  </ul>
+</nav>
+
+<main>
+  <h1>Quiz de Game of Thrones</h1>
+  <section>
+    <p><strong>1. ¿Quién mata al Rey de la Noche?</strong></p>
+    <label><input type="radio" name="q1" value="Jon"> Jon Snow</label><br>
+    <label><input type="radio" name="q1" value="Arya"> Arya Stark</label><br>
+    <label><input type="radio" name="q1" value="Bran"> Bran Stark</label><br>
+    <button onclick="checkAnswer(1, 'Arya')">Responder</button>
+    <p id="result1"></p>
+  </section>
+  <section>
+    <p><strong>2. ¿Cuál es el lema de la Casa Stark?</strong></p>
+    <label><input type="radio" name="q2" value="Fire"> Fire and Blood</label><br>
+    <label><input type="radio" name="q2" value="Winter"> Winter is Coming</label><br>
+    <label><input type="radio" name="q2" value="Hear"> Hear Me Roar</label><br>
+    <button onclick="checkAnswer(2, 'Winter')">Responder</button>
+    <p id="result2"></p>
+  </section>
+</main>
+</body>
+</html>
